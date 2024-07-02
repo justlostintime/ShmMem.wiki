@@ -70,4 +70,12 @@ The segments created will assume the defaults listed above. In most cases this w
 * This must be called with exactly the same parameters used in the notify call. This is because it is possible for an application to request notification more than once.
 * See notify for details
 
+#### NotifyQ("Symbol name") as shmList
+* Returns a list of all tasks apps waiting for a symbol to change
+
+#### NotifyOnNew(EnableDisable, ObjectToCall, Optional "Method to to call")
+* Creates a notification when ever a new symbol is created.
+* Enable/Disable - Enable = true, disable = false
+* The default method is OnNew_Created(SymName, Value, TimedOut)
+
 #### 
