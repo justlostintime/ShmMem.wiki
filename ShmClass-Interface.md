@@ -1,0 +1,73 @@
+# Class ShmMem
+   The class object is created by the following calls. The Shared memory segments will be deleted after the last App/task accessing it closes. The Segments are closed by the individual app/task when the last object reference is deleted. Within the shared segment memory is accessed and read through a virtual address space. This allows the relocation of the segment during program execution.
+
+## Interface
+### Creating a new Shared memory segment
+A memory segment may be created in a number of ways, By name or Just local to The app and its tasks.
+
+### Defining a Named memory segment
+Shared named memory segments may be created and accessed by using the Assigned name by all application having the correct permissions. The named segments are created at the time of instantiation of the ShmMem class. Two Actual named segments are created the symbol table and the variable memory storage area.
+#### Definition details The long way
+MyMemory = ShmMem(Memory_Length, Segment_name, Number_Of_Symbols,Locking_timeout)
+* Memory Length     - Defaults to 20Meg. This is the length of the variable memory made available to users program
+* Segment Name      - This is a string used to name the segment. Two actual segments will be created SegName_Data, SegName_Symbols
+* Number of Symbols - Defaults to 8000. This is the maximum number of symbols supported by the allocated memory segment.
+* Locking timeout   - Defaults to 0.1. This is the timeout when a user tried to access the memory space used by the semaphore lock call.
+
+The number of symbols and locking timeout are optional for the call to create the class.
+
+#### Definition details the short hand
+MyMemory = ShmMem(Segment_name)
+* Segment Name      - This is a string used to name the segment. Two actual segments will be created SegName_Data, SegName_Symbols
+The segments created will assume the defaults listed above. In most cases this will be more than needed by most uses.
+
+### Class interface calls
+#### Alloc(Size_needed) as Pointer
+* Allocates a memory segment returning the virtual memory address to be used for the memory access.
+
+#### Exist("Symbol_Name") as boolean
+* Tests for the existence of the symbol name requested returning true of false as appropriate.
+
+#### ForceDelete()
+* This interface will force the deletion of old shared memory segments. Be careful as it will leave other tasks in a bad state.
+* This is a class static function and does not require that an instance be created.
+
+#### Free("Symbol_Name)
+*  Free the symbol name, from the Symbol table and release all allocated memory used by the symbols value.
+
+#### GetListType(VariableMemory, DataType) as Variant[]
+* Returns a list of all allocated memory blocks of the provided memory type.
+* This is a class static function and does not require that an instance be created.
+
+#### GetObjectClass(object) as class
+* Returns an instance of the class of the object.
+* This is a class static function and does not require that an instance be created.
+* This is needed because modules return a class of class and require processing to get the actual class for the module.
+
+#### LoadImage(optional "File_Name")
+* Reads and loads/merges the image into shared memory.
+* Error are reported during the load
+* The image must have been saved by the SaveImage call
+* If the file name is not provided then ApplicationName.image is used.
+
+#### LoadVar("Symbol File path/Name", optional "Symbol Rename")
+* "Symbol File path/Name" - Opens the the file and creates the updated/new symbol entry and value.
+* Defaults to an name.extension of Name.var. by default used the base name of the file as the symbol name.
+* optional "Symbol Rename" - The symbol will be created with this name not the base name of the file.
+
+#### Notify("Symbol Name",ObjectToCall, Optional "Method to to call", Timeout, "64 char tag name")
+* "Symbol Name"       - The name of the symbol to be watched.
+* Object to be called - The method default method is "SymbolName_notify"
+* Optional Method To Call - this over rides the default Method name.
+* Timeout - The time to wait for a variable change. Defaults to 0 = wait forever
+* An application or task may request more than one notification for the same Symbol.
+* event calls have the format myvar_notify(SymbolName, NewValue, IfTimedOut)
+>> SymbolName - the name of the symbol which changed<br>
+>> NewValue   - The new value of variable<br>
+>> IfTimedOut - A true or false value<br>
+
+#### NotifyStop("Symbol Name",ObjectToCall, Optional "Method to to call", Timeout, "64 char tag name")
+* This must be called with exactly the same parameters used in the notify call. This is because it is possible for an application to request notification more than once.
+* See notify for details
+
+#### 
