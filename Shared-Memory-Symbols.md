@@ -1,6 +1,7 @@
 # Defining a Shared Symbol
 Symbols are created dynamically as they are referenced and the value type is defined by the type of data being referenced by them.
-The symbols are referenced/created using the class variable access method. if a variable does not exist during assignment expressions it is created and the value is saved. If referenced to retrieve a value an error will be created if it is not found. Symbols are basically a property of the shared memory object.
+The symbols are referenced/created using the class variable access method.<br>
+If a variable does not exist during assignment expressions it is created and the value is saved. If referenced to retrieve a value an error will be created if it is not found. Symbols are basically a property of the shared memory object.
 
 ## Example ways to define
 ```
