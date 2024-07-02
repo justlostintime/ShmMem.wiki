@@ -96,15 +96,18 @@ The segments created will assume the defaults listed above. In most cases this w
 * This must be called with exactly the same parameters used in the notify call. This is because it is possible for an application to request notification more than once.
 * See notify for details
 
-#### NotifyQ("Symbol name") as shmList
+#### Notify Get Queue
+* NotifyQ("Symbol name") as shmList
 * Returns a list of all tasks apps waiting for a symbol to change
 
-#### NotifyOnNew(EnableDisable, ObjectToCall, Optional "Method to to call")
+#### Notify On New Symbol
+* NotifyOnNew(EnableDisable, ObjectToCall, Optional "Method to to call")
 * Creates a notification when ever a new symbol is created.
 * Enable/Disable - Enable = true, disable = false
 * The default method is OnNew_Created(SymName, Value, TimedOut)
 
-#### Print()
+#### Print
+* Print()
 * list the Symbols in the symbol table
 ```
 Symbol Table Listing
@@ -116,7 +119,8 @@ Last Updated 0.002051937000942, Phy Address 7322AC23F000
  7706:#onnew                    : @0000000030, Len       32, *String        @0000000050, Blk   1062, Len     38, Value=Holding Qu
 ```
 
-#### PrintAllInfo()
+#### Print All Info
+* PrintAllInfo()
 * Print Symbol info and Raw Storage memory
 ```
 ***************************************** Full Memory Info ***************************************************
