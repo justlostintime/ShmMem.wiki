@@ -1,14 +1,14 @@
-# Class ShmMem
+# Description
    The class object is created by the following calls. The Shared memory segments will be deleted after the last App/task accessing it closes. The Segments are closed by the individual app/task when the last object reference is deleted. Within the shared segment memory is accessed and read through a virtual address space. This allows the relocation of the segment during program execution. An Application can create an number of Shared memory segments, each having it's own Symbols and storage memory.
 
-## Interface
-### Creating a new Shared memory segment
+# Interface
+## Creating a new Shared memory segment
 A memory segment may be created in a number of ways, By name or Just local to The app and its tasks.
 
-### Named Memory
+## Named Memory
 Shared named memory segments may be created and accessed by using the Assigned name by all application having the correct permissions. The named segments are created at the time of instantiation of the ShmMem class. Two Actual named segments are created the symbol table and the variable memory storage area.
 
-#### Definition Long
+### Definition Long
 MyMemory = ShmMem(Memory_Length, Segment_name, Number_Of_Symbols,Locking_timeout)
 * Memory Length     - Defaults to 20Meg. This is the length of the variable memory made available to users program
 * Segment Name      - This is a string used to name the segment. Two actual segments will be created SegName_Data, SegName_Symbols
@@ -17,15 +17,15 @@ MyMemory = ShmMem(Memory_Length, Segment_name, Number_Of_Symbols,Locking_timeout
 
 The number of symbols and locking timeout are optional for the call to create the class.
 
-#### Definition Short
+### Definition Short
 MyMemory = ShmMem("Segment_name")
 * Segment Name      - This is a string used to name the segment. Two actual segments will be created SegName_Data, SegName_Symbols
 The segments created will assume the defaults listed above. In most cases this will be more than needed by most uses.
 
-### Unnamed Memory
+## Unnamed Memory
 Unnamed memory segments may be shared by all tasks and the app creating it.
 
-#### Definition Long
+### Definition Long
 MyMemory = new ShmMem(Memory Length, "", Max Number of symbols, LockTimeOut)
 * Memory Length     - Defaults to 20Meg. This is the length of the variable memory made available to users program
 * Segment Name ""   - Left Blank indicates unnamed segments
@@ -33,53 +33,53 @@ MyMemory = new ShmMem(Memory Length, "", Max Number of symbols, LockTimeOut)
 * Locking timeout   - Defaults to 0.1. This is the timeout when a user tried to access the memory space used by the semaphore lock call.
 Everything is optional  number of symbols and locking timeout are optional for the call to create the class.
 
-#### Definition Short
+### Definition Short
 MyMemory = new ShmMem
 The segments created will assume the defaults listed above. In most cases this will be more than needed by most uses.
 
-### Interface Calls
-#### Alloc
+## Interface Calls
+### Alloc
 * Alloc(Size_needed) as Pointer
 * Allocates a memory segment returning the virtual memory address to be used for the memory access.
 
-#### Exist
+### Exist
 * Exist("Symbol_Name") as boolean
 * Tests for the existence of the symbol name requested returning true of false as appropriate.
 
-#### ForceDelete
+### ForceDelete
 * ForceDelete()
 * This interface will force the deletion of old shared memory segments. Be careful as it will leave other tasks in a bad state.
 * This is a class static function and does not require that an instance be created.
 
-#### Free Symbol
+### Free Symbol
 * Free("Symbol_Name)
 *  Free the symbol name, from the Symbol table and release all allocated memory used by the symbols value.
 
-#### GetListType
+### GetListType
 * GetListType(VariableMemory, DataType) as Variant[]
 * Returns a list of all allocated memory blocks of the provided memory type.
 * This is a class static function and does not require that an instance be created.
 
-#### GetObjectClass
+### GetObjectClass
 * GetObjectClass(object) as class
 * Returns an instance of the class of the object.
 * This is a class static function and does not require that an instance be created.
 * This is needed because modules return a class of class and require processing to get the actual class for the module.
 
-#### Load Mem Image
+### Load Mem Image
 * LoadImage(optional "File_Name")
 * Reads and loads/merges the image into shared memory.
 * Error are reported during the load
 * The image must have been saved by the SaveImage call
 * If the file name is not provided then ApplicationName.image is used.
 
-#### Load Variable
+### Load Variable
 * LoadVar("Symbol File path/Name", optional "Symbol Rename")
 * "Symbol File path/Name" - Opens the the file and creates the updated/new symbol entry and value.
 * Defaults to an name.extension of Name.var. by default used the base name of the file as the symbol name.
 * optional "Symbol Rename" - The symbol will be created with this name not the base name of the file.
 
-#### Notify on Change
+### Notify on Change
 * Notify("Symbol Name",ObjectToCall, Optional "Method to to call", Timeout, "64 char tag name")
 * "Symbol Name"       - The name of the symbol to be watched.
 * Object to be called - The method default method is "SymbolName_notify"
@@ -91,22 +91,22 @@ The segments created will assume the defaults listed above. In most cases this w
 >> NewValue   - The new value of variable<br>
 >> IfTimedOut - A true or false value<br>
 
-#### Notify Stop
+### Notify Stop
 * NotifyStop("Symbol Name",ObjectToCall, Optional "Method to to call", Timeout, "64 char tag name")
 * This must be called with exactly the same parameters used in the notify call. This is because it is possible for an application to request notification more than once.
 * See notify for details
 
-#### Notify Get Queue
+### Notify Get Queue
 * NotifyQ("Symbol name") as shmList
 * Returns a list of all tasks apps waiting for a symbol to change
 
-#### Notify On New Symbol
+### Notify On New Symbol
 * NotifyOnNew(EnableDisable, ObjectToCall, Optional "Method to to call")
 * Creates a notification when ever a new symbol is created.
 * Enable/Disable - Enable = true, disable = false
 * The default method is OnNew_Created(SymName, Value, TimedOut)
 
-#### Print
+### Print
 * Print()
 * list the Symbols in the symbol table
 ```
@@ -119,7 +119,7 @@ Last Updated 0.002051937000942, Phy Address 7322AC23F000
  7706:#onnew                    : @0000000030, Len       32, *String        @0000000050, Blk   1062, Len     38, Value=Holding Qu
 ```
 
-#### Print All Info
+### Print All Info
 * PrintAllInfo()
 * Print Symbol info and Raw Storage memory
 ```
@@ -153,42 +153,42 @@ FreeList Head 2586
 @0000000050, Len     1102, StringData     Holding Qu
 @000000049E, Len      168, ShmList        , Value = 1182, Ref
 ```
-#### Virtual to Real Address
+### Virtual to Real Address
 * ReadAddress(VirtualAddress) as pointer
 * Takes the virtual address withing the shared segment and returns the real address
 * This class used virtual addresses to access shared memory
 
-#### Save Image
+### Save Image
 * SaveImage(Optional FileName As String = Application.name & ".image")
 * Saves a re-creatable copy of the Shared memory and symbol table to a file.
 
-#### Save Symbol
+### Save Symbol
 * SaveVar(VarName As String, Optional filename As String = "")
 * VarName - the name of the symbol to save
 * The default file name is the file base name with the .var extension Name.var
 * Filename - overrides the default file name used.
 
-#### Set full Paths
+### Set full Paths
 * SetPath(filePath As String, Optional defaultBaseName As String = "", defaultExtension As String = "") As String
 * Returns the full path to a Variable or image file
 * Applies defaults to the filename path and extensions
 * The Default Path is set by the property DefaultDirectory
 
-#### Size of Value
+### Size of Value
 * SizeOf(Value As Variant) As Long
 * Returns the size of a Values storage
 * Works with special Shared memory classes
 
-#### VarPtr
+### VarPtr
 * {VarPtr}(SymName As String) As Variant
 * Returns the virtual address of the symbols value
 
-#### Waitfor
+### Waitfor
 * WaitFor(SymName As String, Optional Timeout As Float = 0) As Boolean
 * Spin wait for a sysmbol to be created with a timeout
 * Old interface should use notifyOnNew instead
 
-#### Wait Specific Value
+### Wait Specific Value
 * WaitForValue(SymName As String, Value As Variant, Optional Timeout As Float = 0) As Boolean
 * Spin wait for a Symbol have a specific value
 * Old interface should use Notify instead
