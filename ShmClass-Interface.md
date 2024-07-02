@@ -153,3 +153,49 @@ FreeList Head 2586
 @0000000050, Len     1102, StringData     Holding Qu
 @000000049E, Len      168, ShmList        , Value = 1182, Ref
 ```
+#### Virtual to Real Address
+* ReadAddress(VirtualAddress) as pointer
+* Takes the virtual address withing the shared segment and returns the real address
+* This class used virtual addresses to access shared memory
+
+#### Save Image
+* SaveImage(Optional FileName As String = Application.name & ".image")
+* Saves a re-creatable copy of the Shared memory and symbol table to a file.
+
+#### Save Symbol
+* SaveVar(VarName As String, Optional filename As String = "")
+* VarName - the name of the symbol to save
+* The default file name is the file base name with the .var extension Name.var
+* Filename - overrides the default file name used.
+
+#### Set full Paths
+* SetPath(filePath As String, Optional defaultBaseName As String = "", defaultExtension As String = "") As String
+* Returns the full path to a Variable or image file
+* Applies defaults to the filename path and extensions
+* The Default Path is set by the property DefaultDirectory
+
+#### Size of Value
+* SizeOf(Value As Variant) As Long
+* Returns the size of a Values storage
+* Works with special Shared memory classes
+
+#### VarPtr
+* {VarPtr}(SymName As String) As Variant
+* Returns the virtual address of the symbols value
+
+#### Waitfor
+* WaitFor(SymName As String, Optional Timeout As Float = 0) As Boolean
+* Spin wait for a sysmbol to be created with a timeout
+* Old interface should use notifyOnNew instead
+
+#### Wait Specific Value
+* WaitForValue(SymName As String, Value As Variant, Optional Timeout As Float = 0) As Boolean
+* Spin wait for a Symbol have a specific value
+* Old interface should use Notify instead
+
+#### Wait Value Change
+* WaitValueChange(SymName As String, Value As Variant, Optional Timeout As Float = 0) As Boolean
+* Spin wait for a value to change
+* Old interface should use notify instead
+
+
