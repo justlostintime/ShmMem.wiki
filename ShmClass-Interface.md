@@ -1,5 +1,5 @@
 # Class ShmMem
-   The class object is created by the following calls. The Shared memory segments will be deleted after the last App/task accessing it closes. The Segments are closed by the individual app/task when the last object reference is deleted. Within the shared segment memory is accessed and read through a virtual address space. This allows the relocation of the segment during program execution.
+   The class object is created by the following calls. The Shared memory segments will be deleted after the last App/task accessing it closes. The Segments are closed by the individual app/task when the last object reference is deleted. Within the shared segment memory is accessed and read through a virtual address space. This allows the relocation of the segment during program execution. An Application can create an number of Shared memory segments, each having it's own Symbols and storage memory.
 
 ## Interface
 ### Creating a new Shared memory segment
@@ -93,4 +93,14 @@ The segments created will assume the defaults listed above. In most cases this w
 * Enable/Disable - Enable = true, disable = false
 * The default method is OnNew_Created(SymName, Value, TimedOut)
 
-#### 
+#### Print()
+* list the Symbols in the symbol table
+```
+Symbol Table Listing
+MaxLength = 3, Available Slots = 7990, Occupied Slots = 3,
+Collisions = 0, Search Retry count = 0
+Last Updated 0.002051937000942, Phy Address 7322AC23F000
+   97:a                         : @00000005A6, Len       32, *Integer       , Value = 1
+   98:b                         : @00000005C6, Len       32, *String        @00000005E6, Blk   1036, Len     12, Value=hello worl
+ 7706:#onnew                    : @0000000030, Len       32, *String        @0000000050, Blk   1062, Len     38, Value=Holding Qu
+```
