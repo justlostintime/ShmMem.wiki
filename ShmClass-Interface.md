@@ -17,8 +17,23 @@ MyMemory = ShmMem(Memory_Length, Segment_name, Number_Of_Symbols,Locking_timeout
 The number of symbols and locking timeout are optional for the call to create the class.
 
 #### Definition details the short hand
-MyMemory = ShmMem(Segment_name)
+MyMemory = ShmMem("Segment_name")
 * Segment Name      - This is a string used to name the segment. Two actual segments will be created SegName_Data, SegName_Symbols
+The segments created will assume the defaults listed above. In most cases this will be more than needed by most uses.
+
+### Creating an unnamed memory segment
+Unnamed memory segments may be shared by all tasks and the app creating it.
+
+#### Definition the long way
+MyMemory = new ShmMem(Memory Length, "", Max Number of symbols, LockTimeOut)
+* Memory Length     - Defaults to 20Meg. This is the length of the variable memory made available to users program
+* Segment Name ""   - Left Blank indicates unnamed segments
+* Number of Symbols - Defaults to 8000. This is the maximum number of symbols supported by the allocated memory segment.
+* Locking timeout   - Defaults to 0.1. This is the timeout when a user tried to access the memory space used by the semaphore lock call.
+Everything is optional  number of symbols and locking timeout are optional for the call to create the class.
+
+#### Definition the short way
+MyMemory = new ShmMem
 The segments created will assume the defaults listed above. In most cases this will be more than needed by most uses.
 
 ### Class interface calls
