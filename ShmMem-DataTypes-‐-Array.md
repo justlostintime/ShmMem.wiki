@@ -30,7 +30,7 @@ Arrays may be created or referenced in three ways:
        print !a[0,0,0]                     ' outputs "that message"
     end with
 ```
-If you know the virtual address of the array you can access it using that address
+If you know the virtual address of the array you can access it using that address. This is mostly used internally.
 ```
     dim myMem as new ShmMem("mymem")
     with mymem
