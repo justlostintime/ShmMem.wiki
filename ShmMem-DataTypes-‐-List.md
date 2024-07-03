@@ -1,5 +1,5 @@
 # ShmList
-This implements lists that may be shared between tasks and applications. This class is inherited by all other list/queue classes.
+This implements lists that may be shared between tasks and applications. This class is inherited by all other list/queue classes. Lists are doubly linked. Supports next and previous searches. Each entry may also be assigned an extended integer id and a Tag string. The entries are class ShmListEntry and all other list/Queue entries inherit this class.
 
 # Interface
 ## Creating a new list
@@ -25,8 +25,13 @@ Lists may be referenced or created in one of three ways
 ```
  dim myMem as new ShmMem("mymem")
     with mymem
-       Dim MyList as new ShmList(mymem,"this list") ' use mymem for storage, virt address = 0 new list, global yes, tag
-       !a = new ShmList(mymem,"this list")          ' use mymem for storage, virt address = 0 new list, global yes, tag
+       Dim MyList as new ShmList(mymem,"this list") ' use mymem for storage, find this tag
+       !a = new ShmList(mymem,"this list")          ' use mymem for storage, find this tag
+       Dim ByList as new ShmList(MyMem,virtAddress) ' Use mymem for storage, Reference address = virtual address
     end with
 ```
+The form using the virtual address is mostly used internally
+## Iteration through the list
+for next is supported for lists
+
 
