@@ -131,6 +131,21 @@ Returns the row at the specified position. This always iterates through the last
      !b = !a.GetRow(2,0) ' will iterate through [2,0,0],[2,0,1],[2,0,2]
    end with
 ```
+### Import
+*  Import(data As String)
+Reads the data that was created from a previous export and re creates the array from this information. Old data is deleted the array may be resized to fit the new data.
+### lock
+* lock() As Boolean
+Manually locks the array. This can also be done automatically using the uselock property. The return true means it was locked. the return false means the attempt timed out(possible race condition)
+### ReDim
+* ReDim(dims As Long[])
+Redimensions the array, all data will be lost
+### ToCvs
+* ToCvs() As String[]
+Returns comma seperated text array, for 1d and 2d arrays.
+### unlock
+* unlock() As Boolean
+Unlocks the array, the result true worked false failed
 
 
 
