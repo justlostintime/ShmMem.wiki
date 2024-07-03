@@ -1,8 +1,40 @@
 # ShmArray
-This implements Static Arrays that may be shared between tasks and applications.
+This implements Static Arrays that may be shared between tasks and applications. Arrays may have up to 10 dimensions.
+the size of an array is limited by the amount of memory created when the shared memory block is created.
+
 # Interface
 ## Creating a new Array
 ```
 Public Sub _new(VarStorage As Variant, Optional SubscriptsOrVirtAddressOrTag As Variant,
                 Tag As String = "")
+```
+Arrays may be created or referenced in three ways:
+* Creating a new array
+```
+    dim myMem as new ShmMem("mymem")
+    with mymem
+       dim myarray as new ShmArray(myMem,[10,10,10],"This Array Tag")
+       myarray[0,0,0] = "this message"
+    ' or
+       !a = new ShmArray(myMem,[10,10,10],"This Array Tag")
+       !a[0,0,0] = "that message"
+    end with
+```
+* Accessing an array in memory
+```
+    dim myMem as new ShmMem("mymem")
+    with mymem
+       dim myarray as new ShmArray(myMem,"This Array Tag")
+       print MyArray[0,0,0]                ' outputs "this message"
+    ' or
+       print !a[0,0,0]                     ' outputs "that message"
+    end with
+```
+If you know the virtual address of the array you can access it using that address
+```
+    dim myMem as new ShmMem("mymem")
+    with mymem
+       dim myarray as new ShmArray(mymem,virtaddress)
+       print MyArray[0,0,0]                               ' outputs "this message"
+    end with
 ```
