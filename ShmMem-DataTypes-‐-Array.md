@@ -46,7 +46,7 @@ If you know the virtual address of the array you can access it using that addres
     end with
 ```
 ## iteration through an array
-For - next is supported for array data types. The array is iterated through in a linear fashion.The value is returned and the key is set to the subscript array reference in multi dimensional arrays. The key is an array of long values as subscripts to the returned value. The values are returned column by column . eg array def [3,3,3] then order is  [0,0,0], [1,0,0], [2,0,0], [0,1,0], [1,1,0], [2,1,0] .....
+For - next is supported for array data types. The array is iterated through in a linear fashion.The value is returned and the key is set to the subscript array reference in multi dimensional arrays. The key is an array of long values as subscripts to the returned value. The values are returned column by column . eg array def [3,3,3] then order is  [0,0,0], [1,0,0], [2,0,0], [0,1,0], [1,1,0], [2,1,0] .....[2,2,0],[2,2,1] [2,2,2]
 
 ```
 for each v as variant in MyArray
