@@ -9,7 +9,8 @@ Hopefully the user will find this Gambas3 library useful and the interface intui
 This library is tested with with Gambas3 3.18 thru the current release.
 
 # Implementation
-The Shared memory library is implemented as a number of independent classes which may be used for many different purposes
+The Shared memory library is implemented as a number of independent classes which may be used for many different purposes. Each class provides independent interfaces to manage blocks of memory at various levels. In some applications it may be faster to reference values at a lower level than provided by the high level user interface. 
+
 ## ShmMem class
 This is the highest level user interface class. This instantiates each of the other classes and provided a unified user interface to the functionality.
 
