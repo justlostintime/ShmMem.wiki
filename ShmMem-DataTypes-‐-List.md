@@ -32,6 +32,16 @@ Lists may be referenced or created in one of three ways
 ```
 The form using the virtual address is mostly used internally
 ## Iteration through the list
-for next is supported for lists
+for next and for each  are supported for lists. Iteration occurs from the top of the list to the bottom. The value of the entry is returned for each iteration, and the key is set to the entry index value. Key_ExtendedID is set to the extended id value. Key_Tag is set to the entry tag value.
+Key_Dlist contains a pointer to the current entry data structure.
+```
+    for each v as variant in mylist
+       print v,key,key_ExtendedID,Key_Dlist,Key_Tag
+    next
+    for i as integer = 0 to myList.max
+       print v,key,key_ExtendedID,Key_Dlist,Key_Tag
+    next
+```
+
 
 
