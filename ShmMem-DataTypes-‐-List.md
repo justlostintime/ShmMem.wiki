@@ -1,5 +1,5 @@
 # ShmList
-This implements lists that may be shared between tasks and applications. This class is inherited by all other list/queue classes. Lists are doubly linked. Supports next and previous searches. Each entry may also be assigned an extended integer id and a Tag string. The entries are class ShmListEntry and all other list/Queue entries inherit this class.
+This implements lists that may be shared between tasks and applications. This class is inherited by all other list/queue classes. Lists are doubly linked. Supports next and previous searches. Each entry may also be assigned an extended integer id and a Tag string. The entries are class ShmListEntry and all other list/Queue entries inherit this class. It is possible to search a list using the ExtendedID or the Tag for a specific entry.
 
 # Interface
 ## Creating a new list
@@ -42,6 +42,6 @@ Key_Dlist contains a pointer to the current entry data structure.
        print v,key,key_ExtendedID,Key_Dlist,Key_Tag
     next
 ```
-
+## Properties
 
 
