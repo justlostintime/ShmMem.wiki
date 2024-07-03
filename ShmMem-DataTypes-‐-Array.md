@@ -64,3 +64,33 @@ Of course there is always the old iteration through each subscript manually.
             Next
         Next
 ```
+## Properties
+### Address
+Returns the virtual address of the Data Portion of the array
+### Count
+Returns the total number of elements in the array
+### Default
+Returns or sets the default value for entries not yet set to a value.
+The array will not use memory to store the default value, it will be returned when ever an empty array element is refrenced.
+### Dimensions
+Returns a long array of values, each representing a subscript length within the array.
+### IterateAll
+Set if the iteration over an array only returns values that have been set(false) or if every element is returned(true) if set then the default value will be returned for each empty element.
+### Max
+The highest element addressable in a for i = 0 to n loop.
+### SubMax
+Returns an array of longs representing the max addressable element for each subscript in the array.
+### Tag
+Returns or sets the arrays Tag string up to 64 utf8 characters.
+### Type
+Returns the internal shmmem datatype cShmArray
+### UseLock
+Sets or clears the use of array locking for each access to an element. The values are always locked when being set or read. This locking refers to array functions/methods/properties.
+### Value
+Returns the same as count, the number of elements in the array.
+### VirtAddress
+Return the virtual address of the array.
+
+
+
+
