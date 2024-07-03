@@ -86,7 +86,7 @@ Static Public Sub UserPtr(vvarmem As ShmVarStorage, VirtAddr As Pointer) As Dlis
 End
 ```
 ## Convert Virtual Address to Object
-asObject Each class must be able to provide an interface which can convert a virtual address into an instantiated Object of its own class. this example is from the ShmList data type.
+asObject Each class must be able to provide an interface which can convert a virtual address into an instantiated Object of its own class. This example is from the ShmList data type.
 ```
 Static Public Sub AsObject(vvarmem As ShmVarStorage, VirtAddr As Pointer) As ShmList
     Return Object.New(vVarMem.GetTextType(cShmList), [vvarmem, VirtAddr])
