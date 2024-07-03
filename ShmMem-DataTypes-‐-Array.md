@@ -89,7 +89,48 @@ Sets or clears the use of array locking for each access to an element. The value
 ### Value
 Returns the same as count, the number of elements in the array.
 ### VirtAddress
-Return the virtual address of the array.
+Returns the virtual address of the array.
+
+## Methods
+### Clear
+* clear()
+Clears/frees the elements/values of an array
+### Copy
+* Copy(Optional tag As String = "") As ShmArray
+Creates a deep copy of the array, the optional tag will set the tag for this array
+tags are not copied by default.
+### Export
+*  Export() As String
+Transforms the array into a text format that can be saved and loaded later
+### Free
+*  Free()
+Frees the Array shared memory, releases all values and deletes the semaphore
+### FromCvs
+*  fromCvs(value As String)
+Reads the \n separated string blob, and loads the data into an exsisting single or 2d array
+### GetCol
+*  GetCol(SubscriptWanted As Integer, ...) As Variant[]
+Returns the request column SubScript identifies the subscript index, it is followed by a subscript mask. the column indicated is returned using the mask as the location of the requested column.
+```
+   Dim mem As New Shmmem("myseg")                     ' using named memory, other apps can access Space
+   With mem
+     !a = New Shmarray(mem, [3, 3, 3], "This Array 1")
+     !b = !a.GetCol(1,2,0,1) ' get col index 1, mask 2,0,1, the subscript 1 will iterate through [2,0,1],[2,1,1],[2,2,1]
+   end with
+```
+### GetOffset
+* GetOffset(Dims As long[]) As Pointer
+Returns the real pointer to the memory location containing a virtual pointer to the actual value of an array element.
+### GetRow
+* GetRow(...) As Variant[]
+Returns the row at the specified position. This always iterates through the last subscript in the array definition. The user passed the n-1 subscript identifying the row to be returned.
+```
+ Dim mem As New Shmmem("myseg")                     ' using named memory, other apps can access Space
+   With mem
+     !a = New Shmarray(mem, [3, 3, 3], "This Array 1")
+     !b = !a.GetRow(2,0) ' will iterate through [2,0,0],[2,0,1],[2,0,2]
+   end with
+```
 
 
 
