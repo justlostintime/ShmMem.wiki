@@ -45,3 +45,10 @@ If you know the virtual address of the array you can access it using that addres
        print MyArray[0,0,0]                               ' outputs "this message"
     end with
 ```
+## iteration through an array
+For - next is supported for array data types. The array is iterated through in a linear fashion.The value is returned and the key is set to the subscript array reference in multi dimensional arrays. The key is an array of long values as subscripts to the returned value.
+```
+for each v as variant in MyArray
+     print v,myarray.key
+next
+```
