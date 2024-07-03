@@ -7,6 +7,7 @@ The size of an array is limited by the amount of memory created when the shared 
 ```
 Public Sub _new(VarStorage As Variant, Optional SubscriptsOrVirtAddressOrTag As Variant,
                 Tag As String = "")
+```
 * VarStorage        - the memory block you wish to create the array in.
 * Subscript | Tag | Virtual address
 * * Subscript       - an array of dimensions each being a long value **[10,10,10]** up to 10 dimensions.
@@ -15,7 +16,6 @@ Public Sub _new(VarStorage As Variant, Optional SubscriptsOrVirtAddressOrTag As 
 * * Virtual Address - The virtual address of the array in memory. Returns a reference object to the array.
 * Tag               - A tag added to the array when originally created.
 
-```
 Arrays may be created or referenced in three ways:
 * Creating a new array
 ```
