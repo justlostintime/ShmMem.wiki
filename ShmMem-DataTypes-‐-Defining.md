@@ -2,8 +2,11 @@ Shared memory datatypes are essentially interfaces to structures stored in the a
 ShmMem datatypes must have the following methods and properties.
 
 ## Initialization
-_init is required to register the class as a datatype
+_init is required to register the class as a datatype. Each assigned value must be unique.
 ```
+Static Public cShmList As Integer = 20             '' The Constant identifying this class name must not be a valid datatype integer
+Static Public cShmListEntry As Integer = 21        '' The entry in a ShmList object type
+
 Static Public Sub _init()
     ShmVarStorage.DefineClass("ShmList", cShmlist)
     ShmVarStorage.DefineClass("ShmListEntry", cShmlistEntry)
@@ -11,7 +14,7 @@ End
 ```
 ## Assignment
 _Assign is required in order to allow the data structures to be assigned to the object. A Dpointer is passed to the object with the virtual address
-of the data structure associated with this datatype. Thsi example is from the ShmList data type.
+of the data structure associated with this datatype. This example is from the ShmList data type.
 ```
 Public Sub _Assign(VEntry As DPointer)
     If listhead = Null Then
