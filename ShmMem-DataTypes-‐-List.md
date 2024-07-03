@@ -74,6 +74,113 @@ Returns the type value of the list
 ### Value
 Returns the virtual address of the list
 
+## Methods
+### Add
+* add(Value As Variant, Optional ExtendedId As Long = 0, TagInfo As String = "")
+Adds a new entry onto the end of the list.
+ExtendedID provided a fast way of searching for a specific element when used
+Taginfo is a text tag that can also be used to search for a specific entry
+
+### AsDlistList
+* AsDlistList() As DList[]
+Returns a list of Dlist entrys, these are really pointers to the actual entry structure in shared memory
+
+### Clear
+* Clear()
+Empty the list free all entries and values
+
+### Copy
+* Copy()
+Returns a deep copy of the list
+
+### Find
+*  Find(value As Variant, Optional ReturnElement As Boolean = False) As Variant
+Find a value in the list and return either the index of the value or the actual ListElement object.
+
+### Find Extended Id
+* FindExtId(Value As Long, Optional ReturnElement As Boolean = False) As Long
+Find an Extend Iid  in the list and return either the index of the ID or the actual ListElement object.
+
+### Find Tag
+*  FindTag(Value As String, Optional ReturnElement As Boolean = False) As Variant
+Locate the entry by the tag assigned to it. Returns the index or the element in the list.
+
+### Find Virtual Address
+* FindVirtAddress(VirtAddress As Pointer, Optional ReturnElement As Boolean = False) As Variant
+Locate the list entry by its virtual address and return the index or the element in the list.
+
+### Free
+* Free(Optional OverRideGlobal As Boolean = False)
+Delete the entire list, free values, entries, semaphore, Over ride if the list is created as a global list that may not be deleted.
+
+### Insert
+* insert(Index As Long, value As Variant, Optional ExtendedId As Integer = 0, TagInfo As String = "")
+Insert a value into the list at index, add the extendd ID and TagInfo if present
+
+### Lock
+* Lock()
+Lock the list this is done automatically when ever the list constructs are accessed, the vales are always locked when set or read.
+Not required by user in mist cases.
+
+### NewEntry
+*  NewEntry(Optional Value As Variant = Null) As DList
+Creates a new dlistentry in the shared memory and returns the class object wrapper. Does not add the entry to the list.
+Used internally.
+
+### Pop
+* pop()
+Removes and returns the last item on the list
+
+### popInfo
+* popInfo
+Removes and returns the last entry from the list. Returns an entryInfo Object the format is 
+```
+Property Read Tag As String Use $Tag
+Property Read ExtendedId As Variant Use $ExtendedID                           ' also referred to as priority
+Property Read Value As Variant Use $Value
+
+Public Sub _new(vValue As Variant, vExtendedID As Variant, sTag As String)
+
+    $Tag = sTag
+    $value = vValue
+    $ExtendedId = vExtendedId
+
+End
+```
+### Push
+*  Push(value As Variant, Optional ExtendedID As Long = 0, TagInfo As String = "Push")
+Pushes the value onto the end of the list.
+
+### Remove
+*  remove(Optional Index As Long = -1, WithReturn As Boolean = True) As Variant
+Removes the index item from the list and optionally returns the value
+
+### Remove By Value
+*  RemoveByValue(vValue As Variant) As Variant
+Removes the entry by Value; returns the value
+
+###  Remove By Virtual address
+*  RemoveByVirt(VirtAddress As Pointer) As Variant
+Removes the element by virtual address; returns the value
+
+###  Remove by extended Id
+*  RemoveExtId(ExtendedId As Long) As Variant
+Removes the element by its extended Id; returns the value
+
+### Remove by tag 
+* RemoveTag(sTag As String) As Variant
+Removes the element with the matching tag; returns the value
+
+### TextTree
+* TextTree() as string
+Returns a printable representation of the list tree.
+
+### unlock
+* Unlock()
+Unlocks the list structures.
+
+
+
 
 
 
