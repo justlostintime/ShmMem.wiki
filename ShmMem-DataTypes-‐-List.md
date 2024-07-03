@@ -43,5 +43,38 @@ Key_Dlist contains a pointer to the current entry data structure.
     next
 ```
 ## Properties
+### Address
+Returns the virtual address of the list head
+### AllLists
+Returns an array of every list in the shared memory as an array of ShmList[]
+### ClassEntry
+Returns the text name of the entry class for this list.Note when inherited returns text name of inheriting class.
+### ClassList
+Returns the text name of the class of this list type. Note when inherited returns text name of inheriting class.
+### Count
+Returns the number of entries in the list
+### Debug
+Turns on or off debug messages true or false
+### First
+Return the value of the first entry in the list
+### Last
+Returns the value of the last entry on the list
+### Max
+Returns the highest valid index
+### Next
+Returns the next element in the list
+### Prev
+Returns the previous entry on the list
+### RefCount
+Returns the number of refrences to this list
+### Tag 
+Read or set the value of this lists Tag
+### Type
+Returns the type value of the list
+### Value
+Returns the virtual address of the list
+
+
+
 
 
