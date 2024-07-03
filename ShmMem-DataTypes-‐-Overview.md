@@ -23,14 +23,25 @@ End
 ```
 ### Examples
 ```
-dim mymem as new shmmem
+' Task 1
+dim mymem as new shmmem("MyMemBlock")
 with mymem
    dim mylist as new ShmList(mymem,0,true,"this list") ' use mymem, 0= create new dpointer, global value, tag
    mylist.add("this message",5677,"entry tag")         ' add an entry with extended id, and tag
+   !a = mylist                                         ' add a symbol table entry for this list
    dim sameList as new ShmList(mymem,"this list")      ' Points to the same list in shared mem
    print Samelist.first                                ' outputs "this message"
    dim againList as new ShmList(mymem,myList.address)  ' again the same list. This interface is used mostly internally
    print againList.first                               ' outputs "this message"
+   print !a.first                                      ' outputs "this message"
 end with 
 ```
-
+In Another running task/app:
+```
+'Task 2
+dim mymem as new shmmem("MyMemBlock")
+with mymem
+   dim sameList as new ShmList(mymem,"this list")      ' Points to the same list in shared mem
+   print Samelist.first;;SameList.tag                  ' outputs "this message this list"
+   print !a.first;;!a.tag                              ' outputs "this message this list"
+end with
