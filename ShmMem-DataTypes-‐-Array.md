@@ -1,6 +1,6 @@
 # ShmArray
 This implements Static Arrays that may be shared between tasks and applications. Arrays may have up to 10 dimensions.
-the size of an array is limited by the amount of memory created when the shared memory block is created.
+The size of an array is limited by the amount of memory created when the shared memory block is created.
 
 # Interface
 ## Creating a new Array
