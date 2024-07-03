@@ -25,7 +25,9 @@ End
 ## Creation/Refrence
 _new is required to create a new structure or to instantiate the object from the virtual address of an existing dpointer. This example is from the ShmList datatype. In this example it is also possible to reference an existing dpointer by the tag assigned to it.
 ```
-Public Sub _new(VarStorage As Variant, Optional VirtAddressOrTag As Variant = CPointer(0), GlobalValue As Boolean = False, Tag As String = "")
+Public Sub _new(VarStorage As Variant, 
+                Optional VirtAddressOrTag As Variant = CPointer(0), 
+                GlobalValue As Boolean = False, Tag As String = "")
 
     Dim Result As Integer = 0
     Dim VirtAddress As Pointer = 0
