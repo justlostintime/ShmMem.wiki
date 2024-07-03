@@ -4,7 +4,8 @@ ShmMem datatypes must have the following methods and properties.
 ## Initialization
 _init is required to register the class as a datatype. Each assigned value must be unique.
 ```
-Static Public cShmList As Integer = 20             '' The Constant identifying this class name must not be a valid datatype integer
+Static Public cShmList As Integer = 20             '' The Constant identifying this class 
+                                                   ''   name must not be a valid gb datatype integer
 Static Public cShmListEntry As Integer = 21        '' The entry in a ShmList object type
 
 Static Public Sub _init()
