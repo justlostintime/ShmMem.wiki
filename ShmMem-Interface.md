@@ -51,9 +51,11 @@ The segments created will assume the defaults listed above. In most cases this w
 * This interface will force the deletion of old shared memory segments. Be careful as it will leave other tasks in a bad state.
 * This is a class static function and does not require that an instance be created.
 
-### Free Symbol
-* Free("Symbol_Name)
-*  Free the symbol name, from the Symbol table and release all allocated memory used by the symbols value.
+### Free Symbol/Virtual Memory
+*  Free("Symbol_Name)
+> *  Free the symbol name, from the Symbol table and release all allocated memory used by the symbols value.
+*  Free(Virtual Address)
+> * Free the virtual memory value, or allocated memory
 
 ### GetListType
 * GetListType(VariableMemory, DataType) as Variant[]
