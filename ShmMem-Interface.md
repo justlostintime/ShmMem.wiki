@@ -162,10 +162,14 @@ FreeList Head 2586
 @0000000050, Len     1102, StringData     Holding Qu
 @000000049E, Len      168, ShmList        , Value = 1182, Ref
 ```
-### Virtual to Real Address
+### Real Address from Virtual Address
 * ReadAddress(VirtualAddress) as pointer
-* Takes the virtual address withing the shared segment and returns the real address
-* This class used virtual addresses to access shared memory
+* Takes the virtual address within the shared segment and returns the real address
+* This class uses virtual addresses to access shared memory
+
+### Remove Symbol from symbol table
+* Remove the symbol from the symbol table
+* Notify any app/task waiting for removal of symbols
 
 ### Save Image
 * SaveImage(Optional FileName As String = Application.name & ".image")
