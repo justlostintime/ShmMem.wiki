@@ -46,7 +46,7 @@ The segments created will assume the defaults listed above. In most cases this w
 * Exist("Symbol_Name") as boolean
 * Tests for the existence of the symbol name requested returning true of false as appropriate.
 
-### ForceDelete
+### ForceDelete - Static 
 * ForceDelete()
 * This interface will force the deletion of old shared memory segments. Be careful as it will leave other tasks in a bad state.
 * This is a class static function and does not require that an instance be created.
@@ -57,12 +57,20 @@ The segments created will assume the defaults listed above. In most cases this w
 *  Free(Virtual Address)
 > * Free the virtual memory value, or allocated memory
 
-### GetListType
+### Get List Type - Static
 * GetListType(VariableMemory, DataType) as Variant[]
 * Returns a list of all allocated memory blocks of the provided memory type.
 * This is a class static function and does not require that an instance be created.
 
-### GetObjectClass
+### Get Memory Segment - static
+GetMemorySegment(Signature) as shmmem
+*  Look for the correct signature and return the appropriate shmmem object
+*  if not found then return the default shmmem memory object which is the first one defined.
+*  if no default set then return null if not found
+*  Locate a shared memory block by signature as an object
+*  This will be used by the _read functions in the Shm Classes to locate the correct memory block in which to instantiate the shmclass
+
+### GetObjectClass - Static
 * GetObjectClass(object) as class
 * Returns an instance of the class of the object.
 * This is a class static function and does not require that an instance be created.
