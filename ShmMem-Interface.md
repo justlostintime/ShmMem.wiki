@@ -209,7 +209,7 @@ These are asyncornous and the user can use a wait in line instead of an implied 
 * Spin wait for a Symbol have a specific value
 * Old interface should use Notify instead
 
-#### Wait Value Change
+### Wait Value Change
 * WaitValueChange(SymName As String, Value As Variant, Optional Timeout As Float = 0) As Boolean
 * Spin wait for a value to change
 * Old interface should use notify instead
