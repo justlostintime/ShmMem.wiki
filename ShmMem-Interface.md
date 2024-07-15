@@ -106,6 +106,13 @@ The segments created will assume the defaults listed above. In most cases this w
 * Enable/Disable - Enable = true, disable = false
 * The default method is OnNew_Created(SymName, Value, TimedOut)
 
+
+### Notify On Remove Symbol
+* NotifyOnRemove(EnableDisable, ObjectToCall, Optional "Method to to call")
+* Creates a notification when ever a symbol is Removed/Deleted.
+* Enable/Disable - Enable = true, disable = false
+* The default method is OnRemove_Created(SymName, Value, TimedOut)
+
 ### Print
 * Print()
 * list the Symbols in the symbol table
@@ -182,6 +189,9 @@ FreeList Head 2586
 ### VarPtr
 * {VarPtr}(SymName As String) As Variant
 * Returns the virtual address of the symbols value
+## Depreciated Functions
+The functions below all use a loop to check for value, You should now use onNew, OnRemove, Changed notification calls.
+These are asyncornous and the user can use a wait in line instead of an implied loop.
 
 ### Waitfor
 * WaitFor(SymName As String, Optional Timeout As Float = 0) As Boolean
