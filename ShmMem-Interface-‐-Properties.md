@@ -1,6 +1,12 @@
 # Count
 * Returns the number of symbols
 
+# Debug
+* Turns on or off debug messages
+
+# DefaultDirectory
+* The default directory used to load and save images or variables
+
 # Length
 * Returns the number of symbols
 
@@ -15,3 +21,9 @@
 
 # PID - Static
 * Returns the PID of the current App/task used to identify when a new task attempts to connect to the shared memory and Symbols are being restored.
+
+# ShmObject
+* Returns a list of shmmem objects
+
+# Signature
+* Each Shmmem object and all decedents have a unique Signature. This is used internally to correctly associate control objects and values.
