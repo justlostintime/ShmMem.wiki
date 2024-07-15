@@ -44,7 +44,7 @@ Public sub WhenRemoved(Varname as string, Value as variant, timed_out as boolean
 end
 ```
 
-## On Value changed of a Symbol
+## On Value Symbol Value changed
 Have a look at the [Shmmem - Notify](https://github.com/justlostintime/ShmMem/wiki/Interface#notify-on-change) for details
 ```
 Public sub main()
