@@ -46,3 +46,6 @@ with mymem
    print !a.first;;!a.tag                              ' outputs "this message this list"
 end with
 ```
+### Notes on using Tags
+While it is possible to add a TAG to many of the data types used by shared memory, referencing these TAGS can be very slow
+when there is a large number of tagged memory segments. The program does a sequential search through the allocated memory blocks looking for the requested TAG.
