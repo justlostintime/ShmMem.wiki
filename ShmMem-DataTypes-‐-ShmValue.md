@@ -1,1 +1,1 @@
-Stores a single value in the value space, without a Symbol tale reference. Managed by the user. A tag may be added and it is possible to reference the value by the tag name.
+Stores a single value in the value space, without a Symbol table reference. Managed by the user. A tag may be added and it is possible to reference the value by the tag name.
