@@ -21,7 +21,7 @@ Static Public Sub _init()
     ShmVarStorage.DefineClass("ShmListEntry", cShmlistEntry)
 End
 ```
-### Examples: Using shm data types
+### Examples: Using shm types
 ```
 ' Task 1
 dim mymem as new shmmem("MyMemBlock")
