@@ -56,14 +56,16 @@ For - next is supported for array data types. The array is iterated through in a
 ```
 Of course there is always the old iteration through each subscript manually.
 ```
-        Dim cc As Shmarray = !a.Copy("A good Copy")
-        For ia = 0 To !a.submax[0]
-            For ib = 0 To !a.submax[1]
-                For ic = 0 To !a.submax[2]
-                    Print "By Element address["; ia;; ib;; ic; "]";; !a[ia, ib, ic];; cc[ia, ib, ic]
-                Next
-            Next
-        Next
+        With MyMem
+          Dim cc As Shmarray = !a.Copy("A good Copy")
+          For ia = 0 To !a.submax[0]
+              For ib = 0 To !a.submax[1]
+                  For ic = 0 To !a.submax[2]
+                      Print "By Element address["; ia;; ib;; ic; "]";; !a[ia, ib, ic];; cc[ia, ib, ic]
+                  Next
+              Next
+          Next
+        end with
 ```
 ## Properties
 ### Address
