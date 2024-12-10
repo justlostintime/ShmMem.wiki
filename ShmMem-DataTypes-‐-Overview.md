@@ -21,7 +21,7 @@ Static Public Sub _init()
     ShmVarStorage.DefineClass("ShmListEntry", cShmlistEntry)
 End
 ```
-### Examples: Using shm types
+### Example: Using shm types
 ```
 ' Task 1
 dim mymem as new shmmem("MyMemBlock")
@@ -45,6 +45,41 @@ with mymem
    print Samelist.first;;SameList.tag                  ' outputs "this message this list"
    print !a.first;;!a.tag                              ' outputs "this message this list"
 end with
+```
+### Example: Defining Types
+Many more examples can be found in the ShmMem Project files
+
+```
+' Gambas class file
+
+Export
+
+''' Implements a first in first out Queue in shared memory
+
+Inherits ShmList
+
+Static Public cShmFiFo As Integer = 22            ''  Static type value Assigned to this Shm class - 22
+Static Public cShmFiFoEntry As Integer = 23       ''  The entry in a ShmList object type - 23
+
+Static Public Sub _init()
+
+    ShmVarStorage.DefineClass("ShmFiFo", cShmFiFo)
+    ShmVarStorage.DefineClass("ShmFiFoEntry", cShmFiFoEntry)
+
+End
+
+'' Convert the Virtual address to an actual list object
+Static Public Sub AsObject(vvarmem As ShmVarStorage, VirtAddr As Pointer) As ShmList
+
+    Return Object.New(vVarMem.GetTextType(cShmFiFo), [vvarmem, VirtAddr])
+
+End
+
+Public Sub Pop() As Variant
+
+    Return Me.remove(0)
+
+End
 ```
 ### Notes on using Tags
 While it is possible to add a TAG to many of the data types used by shared memory, referencing these TAGS can be very slow
