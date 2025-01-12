@@ -1,5 +1,5 @@
 # ShmFiLo
-This implements First in Last Out queues that may be shared between tasks and applications.
+This implements First in Last Out queues that may be shared between tasks and applications.This inherits the List data type and re-implements POP interface to always returns the newest(most recently added) element on a list.
 # Interface
 ## Creating a new  FiLo
 ```
@@ -51,4 +51,4 @@ Key_Dlist contains a pointer to the current entry data structure.
 
 ## Re-implemented methods
 ### POP()
-Returns the element on bottom of the list/queue
+Returns the most recently added element on the list/queue
