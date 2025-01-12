@@ -35,12 +35,16 @@ Everything is optional  number of symbols and locking timeout are optional for t
 
 ### Definition Short
 MyMemory = new ShmMem
-The segments created will assume the defaults listed above. In most cases this will be more than needed by most uses.
+The segments created will assume the defaults listed above. In most cases this will be more than needed by most users.
 
 ## Interface Calls
 ### Alloc
 * Alloc(Size_needed) as Pointer
 * Allocates a memory segment returning the virtual memory address to be used for the memory access.
+
+### Close and release shared memory resources - Close
+* Close()
+* Close the shared memory segment when the application is exiting. This is required to prevent circular and unreleased memory blocks.
 
 ### Exist
 * Exist("Symbol_Name") as boolean
