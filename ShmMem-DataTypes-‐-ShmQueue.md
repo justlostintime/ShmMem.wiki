@@ -48,3 +48,36 @@ Key_Dlist contains a pointer to the current entry data structure.
        print v,key,key_ExtendedID,Key_Dlist,Key_Tag
     next
 ```
+## Properties 
+### See List data type for Common properties. There are no special properties for queues.
+### Extended ID is used in queues to set the priority
+
+## Methods
+## See List type for common methods
+### DeQueue(Optional priority as integer)
+* priority - when specified seek the requested entry with given priority
+Returns the next appropriate value from the queue, based upon priority or position as defined when the queue is created. If a priority is specified then fail if not found.
+
+### EnQueue((Value As Variant, Optional Priority As Integer = 0, TagValue As String = "")
+* Value       - item to be stored into the queue.
+* Priority    - Add this priority to the queue, if not specified then default to 0
+* Tag         - text tag for this element
+Adds the value to the queue as specified by the Priority.
+
+### Exist(Priority As Integer)
+* Priority - the priority to search the queue for
+Check if a specific priority item exists on the queue, returns true of false
+
+### SeekPriority(Priority As Integer, Optional bMatch As Boolean = False)
+* Priority - the next element with this priority
+* bMatch   - Return exact match or next higher match
+* * true   - return when an exact match is found
+* * false  - returns the exact or next higher match
+Search for and return the entry from the queue matching the requested priority. The element is not removed from the queue.
+
+## Re-implemented methods
+### POP()
+Returns same as Dequeue
+
+### PUSH(Value As Variant, Optional Priority As Long = 0, TagInfo As String = "QPush")
+Adds the same as enqueue, defaults the tag to "QPush"
