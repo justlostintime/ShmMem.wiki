@@ -42,7 +42,7 @@ The segments created will assume the defaults listed above. In most cases this w
 * Alloc(Size_needed) as Pointer
 * Allocates a memory segment returning the virtual memory address to be used for the memory access.
 
-### Close and release shared memory resources - Close
+### Close - Close and release shared memory resources
 * Close()
 * Close the shared memory segment when the application is exiting. This is required to prevent circular and unreleased memory blocks.
 
