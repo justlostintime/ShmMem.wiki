@@ -51,4 +51,4 @@ Key_Dlist contains a pointer to the current entry data structure.
 
 ## Re-implemented methods
 ### POP()
-Returns the element on top of the list/queue
+Returns the oldest element on the list/queue
