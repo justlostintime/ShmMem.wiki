@@ -191,7 +191,13 @@ FreeList Head 2586
 * SaveVar(VarName As String, Optional filename As String = "")
 * VarName - the name of the symbol to save
 * The default file name is the file base name with the .var extension Name.var
-* Filename - overrides the default file name used.
+* Filename - overrides the default file name used.  which is the VarName.var
+
+### Save Gambas Native Value as ShmMem Variable
+* SaveNativeVar(Assigned_ShmMem_Name as string, Value as variant, FileName as string)
+* Assigned_ShmMem_Name - the name of the ShmMem Symbol to associate with the value when loaded
+* Value - the gambas native value to be saved as ShmMem formatted Value
+* FileName = Overrides the default file name used - which is the Assigned_ShmMem_Name.var
 
 ### Set full Paths
 * SetPath(filePath As String, Optional defaultBaseName As String = "", defaultExtension As String = "") As String
