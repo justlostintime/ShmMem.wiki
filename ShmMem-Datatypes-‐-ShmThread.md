@@ -20,8 +20,10 @@ Threads may be created and reverenced in two ways:
   smem = New ShmMem(1280000, "test", 3000, 2.1, True)
   with smem
      !a = File.Load("templates/pthreadPassString.bin")
-     dim aThread as new shmThread(smem,"a")            ' pass the shared mem and the name of the symbol storing the blob
-     aThread.execute("This Message")                   ' start the background thread and wait for it to complete
+     dim aThread as new shmThread(smem,"a")            ' pass the shared mem and the 
+                                                       '   name of the symbol storing the blob
+     aThread.execute("This Message")                   ' start the background thread and wait 
+                                                       '   for it to complete
      ' or start the thread and don't wait for completion
      aThread.execute("That message",false)
      ' do something else
@@ -33,7 +35,11 @@ Threads may be created and reverenced in two ways:
 dim smem as ShmMem
   smem = New ShmMem(1280000, "test", 3000, 2.1, True)
   with smem
-     !a = File.Load("templates/pthreadPassString.bin")
+     dim sBlob as string = File.Load("templates/pthreadPassString.bin")
+     !a = sBlob                                        ' Copy the content of the sBlob into shared mem segment
+     ' or 
+     !a = .alloc(1000)
+     ' write some byte to the memory and then .... 
      dim aThread as new shmThread(smem,"a")            ' pass the shared mem and the name of the symbol storing the blob
      aThread.execute("This Message")                   ' start the background thread and wait for it to complete
      ' or start the thread and don't wait for completion
