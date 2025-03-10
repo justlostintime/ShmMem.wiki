@@ -9,11 +9,13 @@ A memory segment may be created in a number of ways, By name or Just local to Th
 Shared named memory segments may be created and accessed by using the Assigned name by all application having the correct permissions. The named segments are created at the time of instantiation of the ShmMem class. Two Actual named segments are created the symbol table and the variable memory storage area.
 
 ### Definition Long
-MyMemory = ShmMem(Memory_Length, Segment_name, Number_Of_Symbols,Locking_timeout)
+MyMemory = ShmMem(Memory_Length, Segment_name, Number_Of_Symbols,Locking_timeout, isExecutable , setPermissions )
 * Memory Length     - Defaults to 20Meg. This is the length of the variable memory made available to users program
 * Segment Name      - This is a string used to name the segment. Two actual segments will be created SegName_Data, SegName_Symbols
 * Number of Symbols - Defaults to 8000. This is the maximum number of symbols supported by the allocated memory segment.
 * Locking timeout   - Defaults to 0.1. This is the timeout when a user tried to access the memory space used by the semaphore lock call.
+* isExecutable      - Defaults to false. This will allow the loading of binary blobs, and execution of those blobs. Intended for JIT
+* setPermissions    - Integer value used to set the permissions for the created segment. Defaults to &O660.or &0770 if executable
 
 The number of symbols and locking timeout are optional for the call to create the class.
 
@@ -26,11 +28,14 @@ The segments created will assume the defaults listed above. In most cases this w
 Unnamed memory segments may be shared by all tasks and the app creating it.
 
 ### Definition Long
-MyMemory = new ShmMem(Memory Length, "", Max Number of symbols, LockTimeOut)
+MyMemory = new ShmMem(Memory Length, "", Max Number of symbols, LockTimeOut, isExecutable , setPermissions )
 * Memory Length     - Defaults to 20Meg. This is the length of the variable memory made available to users program
 * Segment Name ""   - Left Blank indicates unnamed segments
 * Number of Symbols - Defaults to 8000. This is the maximum number of symbols supported by the allocated memory segment.
 * Locking timeout   - Defaults to 0.1. This is the timeout when a user tried to access the memory space used by the semaphore lock call.
+* isExecutable      - Defaults to false. This will allow the loading of binary blobs, and execution of those blobs. Intended for JIT
+* setPermissions    - Integer value used to set the permissions for the created segment. Defaults to &O660.or &0770 if executable.
+
 Everything is optional  number of symbols and locking timeout are optional for the call to create the class.
 
 ### Definition Short
