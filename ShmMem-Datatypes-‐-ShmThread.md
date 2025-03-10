@@ -1,1 +1,44 @@
+# ShmThread
 This Data type allows the creation and execution of linux threats from binary blobs stored in an executable shared memory segment.
+Straight forward interface which allows creation and execution of threads withing the gambas executable. This is meant for creating in memory JIT'S or very fast synchronous or asynchronous functions that operate on gambas variables. Implemented in assembly or C languages. C being the most portable from arm to x86-64.
+
+# Interface
+## Creating New Thread
+```
+Public Sub _new(SysMem As ShmMem, Ident As Variant)
+```
+* SysMem      - the shared memory block to use for this thread
+* Ident       - There are 2 types of idents that can be provided Virtual Pointer or Shared Mem Symbol name
+* * Virtual Pointer        - this is the offset from the start of the shared memory segment to begin execution
+* * Shared Mem symbol name - this is a string containing the name of a symbol in the shared memory segment
+* * * This is the most commonly used interface
+
+Threads may be created and reverenced in two ways:
+* Creating a new thread
+```
+  dim smem as ShmMem
+  smem = New ShmMem(1280000, "test", 3000, 2.1, True)
+  with smem
+     !a = File.Load("templates/pthreadPassString.bin")
+     dim aThread as new shmThread(smem,"a")            ' pass the shared mem and the name of the symbol storing the blob
+     aThread.execute("This Message")                   ' start the background thread and wait for it to complete
+     ' or start the thread and don't wait for completion
+     aThread.execute("That message",false)
+     ' do something else
+     aThread.WaitComplete()
+  end with 
+```
+* Threads can also be created from any memory allocated from the executable memory segment.
+```
+dim smem as ShmMem
+  smem = New ShmMem(1280000, "test", 3000, 2.1, True)
+  with smem
+     !a = File.Load("templates/pthreadPassString.bin")
+     dim aThread as new shmThread(smem,"a")            ' pass the shared mem and the name of the symbol storing the blob
+     aThread.execute("This Message")                   ' start the background thread and wait for it to complete
+     ' or start the thread and don't wait for completion
+     aThread.execute("That message",false)
+     ' do something else
+     aThread.WaitComplete()
+  end with 
+```
