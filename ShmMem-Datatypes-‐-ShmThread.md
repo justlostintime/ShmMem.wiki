@@ -32,15 +32,16 @@ Threads may be created and reverenced in two ways:
 ```
 * Threads can also be created from any memory allocated from the executable memory segment.
 ```
-dim smem as ShmMem
+  dim smem as ShmMem
   smem = New ShmMem(1280000, "test", 3000, 2.1, True)
   with smem
      dim sBlob as string = File.Load("templates/pthreadPassString.bin")
      !a = sBlob                                        ' Copy the content of the sBlob into shared mem segment
      ' or 
      !a = .alloc(1000)
-     ' write some byte to the memory and then .... 
+     ' write some byte to the memory and then .... byte@(!a+1) = 0x60 
      dim aThread as new shmThread(smem,"a")            ' pass the shared mem and the name of the symbol storing the blob
+     'Alternately dim aThread as new shmThread(smem,!a)' Pass the virtual address of the memory to call
      aThread.execute("This Message")                   ' start the background thread and wait for it to complete
      ' or start the thread and don't wait for completion
      aThread.execute("That message",false)
@@ -48,3 +49,19 @@ dim smem as ShmMem
      aThread.WaitComplete()
   end with 
 ```
+* Or You may allocate a byte array and use it later for JIT creation and execution
+```
+  dim smem as ShmMem
+  smem = New ShmMem(1280000, "test", 3000, 2.1, True)
+  with smem
+     !a = .alloc(1000)
+     dim aThread as new shmThread(smem,"a")            ' pass the shared mem and the name of the symbol storing the blob
+     sThread[0] = &H22                                 ' write bytes directly to the memory for jit usage 
+     aThread.execute("This Message")                   ' start the background thread and wait for it to complete
+     ' or start the thread and don't wait for completion
+     aThread.execute("That message",false)
+     ' do something else
+     aThread.WaitComplete()
+  end with 
+```
+ 
