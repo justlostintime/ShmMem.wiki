@@ -14,7 +14,7 @@ Public Sub _new(SysMem As ShmMem, Ident As Variant)
 * * Shared Mem symbol name - this is a string containing the name of a symbol in the shared memory segment
 * * * This is the most commonly used interface
 
-Threads may be created and reverenced in two ways:
+Threads may be created and referenced in two ways:
 * Creating a new thread
 ```
   dim smem as ShmMem
