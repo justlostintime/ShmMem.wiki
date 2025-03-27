@@ -1,6 +1,7 @@
 # ShmThread
 This Data type allows the creation and execution of linux threats from binary blobs stored in an executable shared memory segment.
 Straight forward interface which allows creation and execution of threads withing the gambas executable. This is meant for creating in memory JIT'S or very fast synchronous or asynchronous functions that operate on gambas variables. Implemented in assembly or C languages. C being the most portable from arm to x86-64.
+The binaries that are executed must be linked as Position independent executables. The templates included Build scripts included in this project help to achieve this goal.
 
 # Interface
 ## Creating New Thread
