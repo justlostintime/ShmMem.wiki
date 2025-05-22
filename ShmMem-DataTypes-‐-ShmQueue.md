@@ -42,10 +42,10 @@ for next and for each  are supported for lists. Iteration occurs from the top of
 Key_Dlist contains a pointer to the current entry data structure.
 ```
     for each v as variant in mylist
-       print v,key,key_ExtendedID,Key_Dlist,Key_Tag
+       print v,mylist.key,mylist.key_ExtendedID,mylist.Key_Dlist,mylist.Key_Tag
     next
     for i as integer = 0 to myList.max
-       print v,key,key_ExtendedID,Key_Dlist,Key_Tag
+       print v,mylist.key,mylist.key_ExtendedID,mylist.Key_Dlist,mylist.Key_Tag
     next
 ```
 ## Properties 
