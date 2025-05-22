@@ -19,10 +19,10 @@ Queues may be referenced or created in one of three ways
  dim myMem as new ShmMem("mymem")
     with mymem
        ' use mymem for storage, virt address = 0 new list, global yes, tag, And priority
-       Dim MyQueue as new ShmList(mymem,0,true,"this list",true) 
+       Dim MyQueue as new ShmQueue(mymem,0,true,"this list",true) 
 
        ' use mymem for storage, virt address = 0 new list, global yes, tag, priority sorting
-       !a = new ShmList(mymem,0,true,"this list",true)          
+       !a = new ShmQueue(mymem,0,true,"this list",true)          
     end with
 ```
 * Create a new reference to a Queue
