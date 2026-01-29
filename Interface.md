@@ -98,7 +98,7 @@ GetMemorySegment(Signature) as shmmem
 * Defaults to an name.extension of Name.var. by default used the base name of the file as the symbol name.
 * optional "Symbol Rename" - The symbol will be created with this name not the base name of the file.
 
-### Notify on Change
+### Notify on Change of specific variable
 * Notify("Symbol Name",ObjectToCall, Optional "Method to to call", Timeout, "64 char tag name")
 * "Symbol Name"       - The name of the symbol to be watched.
 * Object to be called - The method default method is "SymbolName_notify"
@@ -114,6 +114,16 @@ GetMemorySegment(Signature) as shmmem
 * NotifyStop("Symbol Name",ObjectToCall, Optional "Method to to call", Timeout, "64 char tag name")
 * This must be called with exactly the same parameters used in the notify call. This is because it is possible for an application to request notification more than once.
 * See notify for details
+
+### Notify on Change of any variable
+* Notify([true|false],ObjectToCall, Optional "Method to to call")
+* True - turn on notifications of any change, False - turn Notification off.
+* Object to be called - The method default method is "SymbolName_notify"
+* Optional Method To Call - this over rides the default Method name of OnAny_change.
+* event calls have the format myvar_notify(SymbolName, NewValue, IfTimedOut)
+>> SymbolName - the name of the symbol which changed<br>
+>> NewValue   - The new value of variable<br>
+>> IfTimedOut - A true or false value - not actually used here, but for constancy<br>
 
 ### Notify Get Queue
 * NotifyQ("Symbol name") as shmList
