@@ -4,7 +4,8 @@ These functions only work with values that are assigned to a symbol table entry.
 ShmMem has three types of notifications available to users.
 1. Notify when a Symbol is created
 1. Notify when a symbol is removed/deleted
-1. Notify when a symbol changes value
+1. Notify when a Specific symbol changes value
+1. Notify when any symbol changes value
 
 Each notification does as the names suggest. The App/Task receives an event with the following parameters
 1. The name of the variable
@@ -44,7 +45,7 @@ Public sub WhenRemoved(Varname as string, Value as variant, timed_out as boolean
 end
 ```
 
-## On Value Symbol Value changed
+## On Specific Symbol Value changed
 Have a look at the [Shmmem - Notify](https://github.com/justlostintime/ShmMem/wiki/Interface#notify-on-change) for details
 ```
 Public sub main()
@@ -53,6 +54,23 @@ Public sub main()
    myshm.Notify("newvar", me, "WhenChanged",20,"This tag")
    myshm!newvar=200
    MyShm.NotifyStop("newvar", me, "WhenChanged",20,"This tag")   'this must match exactly the notify request
+   wait 3               ' let it print
+   quit 0
+end
+
+Public sub WhenChanged(Varname as string, Value as variant, timed_out as boolean)
+' do something
+end
+```
+## On Any Symbol Value changed
+Have a look at the [Shmmem - Notify](https://github.com/justlostintime/ShmMem/wiki/Interface#notify-on-change) for details
+```
+Public sub main()
+   Dim myshm as new shmMem
+   myshm!newvar=100
+   myshm.NotifyOnAny(true, me, "WhenChanged")
+   myshm!newvar=200
+   MyShm.NotifyOnAny(false, me, "WhenChanged")   'this must match exactly the notify request
    wait 3               ' let it print
    quit 0
 end
