@@ -1,6 +1,6 @@
 # ShmArray
 This implements Static Arrays that may be shared between tasks and applications. Arrays may have up to 10 dimensions.
-The size of an array is limited by the amount of memory created when the shared memory block is created.
+The size of an array is limited by the amount of memory created when the shared memory block is created. These are not Gambas arrays, When a gambas array is assigned to a shmmem variable it is converted to ShmMem array type. Be warned.
 
 # Interface
 ## Creating a new Array
