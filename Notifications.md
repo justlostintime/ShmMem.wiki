@@ -1,7 +1,7 @@
 # Introduction
 These functions only work with values that are assigned to a symbol table entry.
 
-ShmMem has three types of notifications available to users.
+ShmMem has four types of notifications available to users.
 1. Notify when a Symbol is created
 1. Notify when a symbol is removed/deleted
 1. Notify when a Specific symbol changes value
@@ -11,6 +11,14 @@ Each notification does as the names suggest. The App/Task receives an event with
 1. The name of the variable
 1. The value of the variable - new and changed only
 1. Indication if the request timed out, this was an option when asking for changes.
+
+# How the notifications are delivered
+* Each process that asks for notifications has its own queue in the shared memory and a notify pipe, /dev/shm/shmmem-notify-&lt;pid&gt;.
+* A change is put on the queue of every process waiting for it, then a byte is written to that process's pipe.
+* The pipe is watched by the Gambas event loop: the event is raised as soon as the program returns to the event loop (for example in a Wait).
+* A program that is busy and does not return to the event loop gets its waiting events when it next creates, writes or removes a variable.
+* No signals are used.
+* A pipe left by a process that ended without closing it is removed by the next process that opens its pipe.
 
 # Using the notifications
 
@@ -53,7 +61,7 @@ Public sub main()
    myshm!newvar=100
    myshm.Notify("newvar", me, "WhenChanged",20,"This tag")
    myshm!newvar=200
-   MyShm.NotifyStop("newvar", me, "WhenChanged",20,"This tag")   'this must match exactly the notify request
+   MyShm.NotifyStop("newvar", me, "WhenChanged","This tag")   'symbol, object, method and tag must match the notify request
    wait 3               ' let it print
    quit 0
 end

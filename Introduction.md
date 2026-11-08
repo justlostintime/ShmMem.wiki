@@ -15,7 +15,11 @@ The Shared memory library is implemented as a number of independent classes whic
 This is the highest level user interface class. This instantiates each of the other classes and provided a unified user interface to the functionality.
 
 ## ShmMemBlock Class
-This class actually creates the named  or unnamed memory segments. It implements the lowest level interface to the physical memory segments created. It implements the semaphore lock used to access the memory.
+This class actually creates the named  or unnamed memory segments. It implements the lowest level interface to the physical memory segments created. It implements the lock used to access the memory.
+
+## ShmLock module
+The robust, process shared, recursive mutexes used by the memory block, lists, queues and arrays. A lock held by a
+process that dies is taken over by the next one, instead of waiting for ever.
 
 ## ShmManage class
 This class implements the virtual memory address scheme and manages the allocations at the lowest level, Servicing the higher levels calls to allocated and freed memory blocks. It manages the free list and the allocated list. Responsible to maintain as much as possible unfragmented memory blocks.

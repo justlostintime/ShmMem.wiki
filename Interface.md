@@ -13,7 +13,7 @@ MyMemory = ShmMem(Memory_Length, Segment_name, Number_Of_Symbols,Locking_timeout
 * Memory Length     - Defaults to 20Meg. This is the length of the variable memory made available to users program
 * Segment Name      - This is a string used to name the segment. Two actual segments will be created SegName_Data, SegName_Symbols
 * Number of Symbols - Defaults to 8000. This is the maximum number of symbols supported by the allocated memory segment.
-* Locking timeout   - Defaults to 0.1. This is the timeout when a user tried to access the memory space used by the semaphore lock call.
+* Locking timeout   - Defaults to 0.1. Kept in the memory block (LockTimeout) and used by ExclusiveTimeout. The normal memory lock waits up to 30 seconds for a live holder, see [Locks](#locks-processes-and-errors).
 * isExecutable      - Defaults to false. This will allow the loading of binary blobs, and execution of those blobs. Intended for JIT
 * setPermissions    - Integer value used to set the permissions for the created segment. Defaults to &O660.or &0770 if executable
 
@@ -32,7 +32,7 @@ MyMemory = new ShmMem(Memory Length, "", Max Number of symbols, LockTimeOut, isE
 * Memory Length     - Defaults to 20Meg. This is the length of the variable memory made available to users program
 * Segment Name ""   - Left Blank indicates unnamed segments
 * Number of Symbols - Defaults to 8000. This is the maximum number of symbols supported by the allocated memory segment.
-* Locking timeout   - Defaults to 0.1. This is the timeout when a user tried to access the memory space used by the semaphore lock call.
+* Locking timeout   - Defaults to 0.1. Kept in the memory block (LockTimeout) and used by ExclusiveTimeout. The normal memory lock waits up to 30 seconds for a live holder, see [Locks](#locks-processes-and-errors).
 * isExecutable      - Defaults to false. This will allow the loading of binary blobs, and execution of those blobs. Intended for JIT
 * setPermissions    - Integer value used to set the permissions for the created segment. Defaults to &O660.or &0770 if executable.
 
@@ -99,7 +99,7 @@ GetMemorySegment(Signature) as shmmem
 * optional "Symbol Rename" - The symbol will be created with this name not the base name of the file.
 
 ### Notify on Change of specific variable
-* Notify("Symbol Name",ObjectToCall, Optional "Method to to call", Timeout, "64 char tag name")
+* Notify("Symbol Name",ObjectToCall, Optional "Method to to call", Timeout As Float, "64 char tag name")
 * "Symbol Name"       - The name of the symbol to be watched.
 * Object to be called - The method default method is "SymbolName_notify"
 * Optional Method To Call - this over rides the default Method name.
@@ -111,8 +111,9 @@ GetMemorySegment(Signature) as shmmem
 >> IfTimedOut - A true or false value<br>
 
 ### Notify Stop
-* NotifyStop("Symbol Name",ObjectToCall, Optional "Method to to call", Timeout, "64 char tag name")
-* This must be called with exactly the same parameters used in the notify call. This is because it is possible for an application to request notification more than once.
+* NotifyStop("Symbol Name",ObjectToCall, Optional "Method to to call", Optional "64 char tag name")
+* This must be called with the same symbol, object, method and tag used in the notify call. This is because it is possible for an application to request notification more than once.
+* Raises an error when there is no matching notify request for the symbol.
 * See notify for details
 
 ### Notify on Change of any variable
@@ -228,23 +229,42 @@ FreeList Head 2586
 ### VarPtr
 * {VarPtr}(SymName As String) As Variant
 * Returns the virtual address of the symbols value
-## Depreciated Functions
-The functions below all use a loop to check for value, You should now use onNew, OnRemove, Changed notification calls.
-These are asyncornous and the user can use a wait in line instead of an implied loop.
+## Deprecated Functions
+The functions below check the value in a loop. You should now use the NotifyOnNew, NotifyOnRemove and Notify calls instead.
+Those are asynchronous: the program keeps running and receives an event.
+
+The loop is not a busy wait: the pause between checks starts at 1 ms and doubles up to 50 ms, so a quick change is
+seen at once and a long wait costs about 20 checks a second. A Timeout of 0 waits for ever.
 
 ### Waitfor
 * WaitFor(SymName As String, Optional Timeout As Float = 0) As Boolean
-* Spin wait for a sysmbol to be created with a timeout
+* Wait for a symbol to be created, with a timeout. Returns True when it exists
 * Old interface should use notifyOnNew instead
 
 ### Wait Specific Value
 * WaitForValue(SymName As String, Value As Variant, Optional Timeout As Float = 0) As Boolean
-* Spin wait for a Symbol have a specific value
+* Wait for a symbol to have a specific value
 * Old interface should use Notify instead
 
 ### Wait Value Change
 * WaitValueChange(SymName As String, Value As Variant, Optional Timeout As Float = 0) As Boolean
-* Spin wait for a value to change
+* Wait for a value to change
 * Old interface should use notify instead
 
+## Locks, Processes and Errors
+### Locks
+* The memory block, every list/queue and every array have their own lock: a process shared, robust, recursive pthread mutex, made in the shared memory itself.
+* A lock held by a process that ends or is killed is taken over by the next process that locks it, with a message on stderr: "a process ended while it held the lock of ..., recovered". What the dead process was changing may be half done.
+* A process waits up to 30 seconds for a lock held by a live process (lists and arrays: the Wait_Time of Lock), then an error is raised: "Mutex race condition !!! : ..., another process held the lock for 30 s".
+* Waiting does not use the processor: the waiters sleep in the kernel and are woken when the lock is released.
+* A process may take the same lock more than once, each Lock needs its Unlock. A release of a lock that is not held is ignored.
+* Segments made by a version before 2.3 use semaphores and can not be used: remove them with ForceDelete, or delete the segment files in /dev/shm, before starting.
+
+### Tasks and fork
+* A forked Task inherits the ShmMem objects of its parent. Objects remember the process that made them: when a Task ends, it does not change the use counts of the parent's segment, lists and values, and does not take over the parent's notify queue.
+* Lock counts are kept per process, a Task starts with no lock held.
+
+### Errors
+* Errors are raised to the caller, the library does not stop or print and continue. Errors inside the library say "internal error" and where.
+* Examples: a list Remove... of a value that is not there raises "Empty List - ...", an index past the end raises "Out Of Bounds", a full memory raises "Out Of Variable Memory".
 

@@ -6,13 +6,14 @@ The binaries that are executed must be linked as Position independent executable
 # Interface
 ## Creating New Thread
 ```
-Public Sub _new(SysMem As ShmMem, Ident As Variant)
+Public Sub _new(SysMem As ShmMem, Ident As Variant, Optional ProgramLength As Integer = 0)
 ```
 * SysMem      - the shared memory block to use for this thread
 * Ident       - There are 2 types of idents that can be provided Virtual Pointer or Shared Mem Symbol name
 * * Virtual Pointer        - this is the offset from the start of the shared memory segment to begin execution
 * * Shared Mem symbol name - this is a string containing the name of a symbol in the shared memory segment
 * * * This is the most commonly used interface
+* ProgramLength - with Ident = "", allocates ProgramLength bytes in SysMem for the program (the Auto property is then True)
 
 Threads may be created and referenced in two ways:
 * Creating a new thread
@@ -66,3 +67,37 @@ Threads may be created and referenced in two ways:
   end with 
 ```
  
+
+## Properties
+All are read only.
+### Auto
+True when the program memory was allocated by the constructor (Ident = "" and a ProgramLength).
+### Attribute
+The pthread attributes of the thread.
+### Call_Args
+The argument pointer passed to the thread.
+### Call_Memory
+The ShmMem the thread runs in.
+### Function_Address
+The real address of the function the thread runs.
+### Function_VirtAddr
+The virtual address of the function in the shared memory.
+### Result
+The value returned by the thread.
+### Thread
+The pthread handle of the thread.
+
+## Methods
+### Cancel
+* Cancel() As Integer
+Asks the thread to stop (pthread_cancel). Returns 0 when the request was sent.
+### Execute
+* Execute(Optional arg As Pointer = Null, WaitToComplete As Boolean = True) As Variant
+Starts the thread with arg, and waits for it to complete unless WaitToComplete is False.
+### Kill
+* Kill(Optional signumber As Integer = Signal.SIGKILL) As Integer
+Sends a signal to the running thread, SIGKILL by default.
+### WaitComplete
+* WaitComplete() As Variant
+Waits for the running thread to complete and returns its result (the pthread_join error code if the join fails). This should be used most of the time, a thread left running in the background can be dangerous.
+

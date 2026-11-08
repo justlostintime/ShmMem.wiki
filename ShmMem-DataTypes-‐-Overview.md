@@ -12,6 +12,8 @@ For example the following list is used by the included datatypes:
 * ShmQueue      = 26
 * ShmQueueEntry = 27
 * ShmArray      = 28
+* ShmValue      = 29
+* Native object = 128 (ShmClass, a prototype)
 
 Each Shm dataype must implement an _init() to register the class as an internal shm class.<br>
 For example:

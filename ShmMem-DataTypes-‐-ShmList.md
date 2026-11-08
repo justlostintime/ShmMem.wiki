@@ -5,12 +5,13 @@ This implements lists that may be shared between tasks and applications. This cl
 ## Creating a new list
 ```
 _new(VarStorage As Variant, Optional VirtAddressOrTag As Variant = CPointer(0),
-     GlobalValue As Boolean = False, Tag As String = "")
+     GlobalValue As Boolean = False, Tag As String = "", UsePriority As Boolean = True)
 ```
 * VarStorage        - the memory block you wish to create the array in.
 * Virtual Address | Tag
 * * Virtual address  - if = 0 then a new list is created, else an new reference instance of the list at virtual address is created.
 * * Tag              - if found creates a new reference instance.
+* UsePriority       - Defaults to True. Kept with the list, see the UsePriority property.
 
 Lists may be referenced or created in one of three ways
 * Creating a new list
@@ -45,6 +46,8 @@ Key_Dlist contains a pointer to the current entry data structure.
 ## Properties
 ### Address
 Returns the virtual address of the list head
+### AllEntries
+Returns an array with all the entries of the list, as ShmListEntry objects (Priority, Tag, Value).
 ### AllLists
 Returns an array of every list in the shared memory as an array of ShmList[]
 ### ClassEntry
@@ -59,6 +62,8 @@ Turns on or off debug messages true or false
 Return the value of the first entry in the list
 ### Last
 Returns the value of the last entry on the list
+### MemoryPool
+Returns the ShmVarStorage memory pool the list belongs to.
 ### Max
 Returns the highest valid index
 ### Next
@@ -69,6 +74,8 @@ Returns the previous entry on the list
 Returns the number of refrences to this list
 ### Tag 
 Read or set the value of this lists Tag
+### UsePriority
+Returns True when the list/queue uses the priority (ExtendedId) of its entries. Set when the list is created.
 ### Type
 Returns the type value of the list
 ### Value
@@ -111,16 +118,23 @@ Locate the list entry by its virtual address and return the index or the element
 
 ### Free
 * Free(Optional OverRideGlobal As Boolean = False)
-Delete the entire list, free values, entries, semaphore, Over ride if the list is created as a global list that may not be deleted.
+Delete the entire list, free values, entries and its lock. Override if the list is created as a global list that may not be deleted.
 
 ### Insert
 * insert(Index As Long, value As Variant, Optional ExtendedId As Integer = 0, TagInfo As String = "")
 Insert a value into the list at index, add the extendd ID and TagInfo if present
 
 ### Lock
-* Lock()
-Lock the list this is done automatically when ever the list constructs are accessed, the vales are always locked when set or read.
-Not required by user in mist cases.
+* Lock(Optional Wait_Time As Float = 30.0, Auto_Recovery As Boolean = False) As Boolean
+Lock the list. This is done automatically whenever the list constructs are accessed, the values are always locked when set or read.
+Not required by the user in most cases.
+* Wait_Time - how long to wait for a live process holding the lock, then an error is raised. A lock held by a process that ended is taken over.
+* Auto_Recovery - ignored, kept for compatibility. It forced the lock open, even under a live holder.
+* The same process may lock more than once, each Lock needs an Unlock.
+
+### LocateByAddress
+* locateByAddress(Virt As Pointer) As Pointer
+Checks that Virt is the virtual address of a list in the shared memory: returns it when it is, Null when not.
 
 ### NewEntry
 *  NewEntry(Optional Value As Variant = Null) As DList
@@ -176,8 +190,8 @@ Removes the element with the matching tag; returns the value
 Returns a printable representation of the list tree.
 
 ### unlock
-* Unlock()
-Unlocks the list structures.
+* Unlock() As Boolean
+Unlocks the list structures. Returns False when this process did not hold the lock, the call is then ignored.
 
 
 

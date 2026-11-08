@@ -21,12 +21,12 @@ Public Sub _Assign(VEntry As DPointer)
     If listhead = Null Then
         vEntry.value = Null                     ' if the listhead is valid then continue
     Else
-        Inc ListHead.RefCount                   '  represents the number of refrences to this entry
+        Inc ListHead.RefCount                   '  represents the number of references to this entry
         vEntry.Value = ListHead.Address         '  Assign this to the variable
     Endif
 End
 ```
-## Creation/Refrence
+## Creation/Reference
 _new is required to create a new structure or to instantiate the object from the virtual address of an existing dpointer. This example is from the ShmList datatype. In this example it is also possible to reference an existing dpointer by the tag assigned to it.
 ```
 Public Sub _new(VarStorage As Variant, 
@@ -57,12 +57,12 @@ Public Sub _new(VarStorage As Variant,
         VirtualAddress = ListHead.Address
         ListHead.type = SetHeadType
         ListHead.Global = GlobalValue
-        ListHead.sema = VarMem.Alloc(64)
+        ListHead.sema = VarMem.Alloc(64)                        ' 64 bytes: ShmLock aligns the 40 byte mutex inside them
         ListHead.UsePriority = False
         ListHead.Value = 0
         ListHead.tag = Byte[].FromString(tag)
         SemAddress = varmem.RealDataAddress(ListHead.sema)
-        result = sem_init(SemAddress, 1, 0)
+        If Not ShmLock.Init(SemAddress) Then Error.Raise("ShmList: " & ShmLock.LastError)   ' the robust mutex, see ShmLock
     Else
         VirtualAddress = VirtAddress
         RealPtr = VarMem.RealAddress(VirtAddress)
@@ -75,6 +75,16 @@ Public Sub _new(VarStorage As Variant,
 
 End
 ```
+## Locking and Tasks
+A datatype that has its own lock reserves 64 bytes in the shared memory and uses the ShmLock module:
+* ShmLock.Init(Address) As Boolean - makes the mutex, False when it fails, ShmLock.LastError says why.
+* ShmLock.Take(Address, Seconds, "what") As Integer - 0 locked, 1 locked after the holder died, -1 not locked (raise ShmLock.LastError).
+* ShmLock.Give(Address) - release.
+
+Keep a lock depth with the pid that owns it, so a forked Task starts without the lock. Remember the pid that made the
+object in _new, and do nothing in _free when it differs: a Task ending must not change counts in the shared memory
+that belong to its parent.
+
 ## Addressing
 UserPtr is required by each datatype to return a data structure pointer to the real memory address of the corresponding data structure at the specified virtual address.
 this example is from the ShmList datatype.
