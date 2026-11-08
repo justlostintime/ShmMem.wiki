@@ -6,7 +6,7 @@
 A memory segment may be created in a number of ways, By name or Just local to The app and its tasks.
 
 ## Named Memory
-Shared named memory segments may be created and accessed by using the Assigned name by all application having the correct permissions. The named segments are created at the time of instantiation of the ShmMem class. Two Actual named segments are created the symbol table and the variable memory storage area.
+Shared named memory segments may be created and accessed by using the Assigned name by all application having the correct permissions. The named segments are created at the time of instantiation of the ShmMem class. Two Actual named segments are created the symbol table and the variable memory storage area. The default Size being 20MB.
 
 ### Definition Long
 MyMemory = ShmMem(Memory_Length, Segment_name, Number_Of_Symbols,Locking_timeout, isExecutable , setPermissions )
@@ -61,7 +61,7 @@ The segments created will assume the defaults listed above. In most cases this w
 * This is a class static function and does not require that an instance be created.
 
 ### Free Symbol/Virtual Memory
-*  Free("Symbol_Name)
+*  Free("Symbol_Name")
 > *  Free the symbol name, from the Symbol table and release all allocated memory used by the symbols value.
 *  Free(Virtual Address)
 > * Free the virtual memory value, or allocated memory
