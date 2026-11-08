@@ -3,6 +3,8 @@ This Data type allows the creation and execution of linux threats from binary bl
 Straight forward interface which allows creation and execution of threads withing the gambas executable. This is meant for creating in memory JIT'S or very fast synchronous or asynchronous functions that operate on gambas variables. Implemented in assembly or C languages. C being the most portable from arm to x86-64.
 The binaries that are executed must be linked as Position independent executables. The templates included Build scripts included in this project help to achieve this goal.
 
+See [Executable Blocks](https://github.com/justlostintime/ShmMem/wiki/Executable-Blocks) for making an executable segment, the rules a blob must follow, passing data, and the assembler and C templates with their build scripts.
+
 # Interface
 ## Creating New Thread
 ```

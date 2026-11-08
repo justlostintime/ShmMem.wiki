@@ -14,7 +14,7 @@ MyMemory = ShmMem(Memory_Length, Segment_name, Number_Of_Symbols,Locking_timeout
 * Segment Name      - This is a string used to name the segment. Two actual segments will be created SegName_Data, SegName_Symbols
 * Number of Symbols - Defaults to 8000. This is the maximum number of symbols supported by the allocated memory segment.
 * Locking timeout   - Defaults to 0.1. Kept in the memory block (LockTimeout) and used by ExclusiveTimeout. The normal memory lock waits up to 30 seconds for a live holder, see [Locks](#locks-processes-and-errors).
-* isExecutable      - Defaults to false. This will allow the loading of binary blobs, and execution of those blobs. Intended for JIT
+* isExecutable      - Defaults to false. This will allow the loading of binary blobs, and execution of those blobs. Intended for JIT. See [Executable Blocks](https://github.com/justlostintime/ShmMem/wiki/Executable-Blocks)
 * setPermissions    - Integer value used to set the permissions for the created segment. Defaults to &O660.or &0770 if executable
 
 The number of symbols and locking timeout are optional for the call to create the class.
@@ -33,7 +33,7 @@ MyMemory = new ShmMem(Memory Length, "", Max Number of symbols, LockTimeOut, isE
 * Segment Name ""   - Left Blank indicates unnamed segments
 * Number of Symbols - Defaults to 8000. This is the maximum number of symbols supported by the allocated memory segment.
 * Locking timeout   - Defaults to 0.1. Kept in the memory block (LockTimeout) and used by ExclusiveTimeout. The normal memory lock waits up to 30 seconds for a live holder, see [Locks](#locks-processes-and-errors).
-* isExecutable      - Defaults to false. This will allow the loading of binary blobs, and execution of those blobs. Intended for JIT
+* isExecutable      - Defaults to false. This will allow the loading of binary blobs, and execution of those blobs. Intended for JIT. See [Executable Blocks](https://github.com/justlostintime/ShmMem/wiki/Executable-Blocks)
 * setPermissions    - Integer value used to set the permissions for the created segment. Defaults to &O660.or &0770 if executable.
 
 Everything is optional  number of symbols and locking timeout are optional for the call to create the class.
