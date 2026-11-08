@@ -10,7 +10,7 @@ Shared named memory segments may be created and accessed by using the Assigned n
 
 ### Definition Long
 MyMemory = ShmMem(Memory_Length, Segment_name, Number_Of_Symbols,Locking_timeout, isExecutable , setPermissions )
-* Memory Length     - Defaults to 20Meg. This is the length of the variable memory made available to users program
+* Memory Length     - Defaults to 20000000 bytes (20 MB). This is the length of the variable memory made available to users program
 * Segment Name      - This is a string used to name the segment. Two actual segments will be created SegName_Data, SegName_Symbols
 * Number of Symbols - Defaults to 8000. This is the maximum number of symbols supported by the allocated memory segment.
 * Locking timeout   - Defaults to 0.1. Kept in the memory block (LockTimeout) and used by ExclusiveTimeout. The normal memory lock waits up to 30 seconds for a live holder, see [Locks](#locks-processes-and-errors).
@@ -29,7 +29,7 @@ Unnamed memory segments may be shared by all tasks and the app creating it.
 
 ### Definition Long
 MyMemory = new ShmMem(Memory Length, "", Max Number of symbols, LockTimeOut, isExecutable , setPermissions )
-* Memory Length     - Defaults to 20Meg. This is the length of the variable memory made available to users program
+* Memory Length     - Defaults to 20000000 bytes (20 MB). This is the length of the variable memory made available to users program
 * Segment Name ""   - Left Blank indicates unnamed segments
 * Number of Symbols - Defaults to 8000. This is the maximum number of symbols supported by the allocated memory segment.
 * Locking timeout   - Defaults to 0.1. Kept in the memory block (LockTimeout) and used by ExclusiveTimeout. The normal memory lock waits up to 30 seconds for a live holder, see [Locks](#locks-processes-and-errors).
@@ -161,7 +161,7 @@ Last Updated 0.002051937000942, Phy Address 7322AC23F000
 * Print Symbol info and Raw Storage memory
 ```
 ***************************************** Full Memory Info ***************************************************
-Default Memory Size 1953.125MB, Max Symbol Table entries 8000, Default Timeout 0.1
+Default Memory Size 20MB, Max Symbol Table entries 8000, Default Timeout 0.1
 
 
 Symbol Table Listing

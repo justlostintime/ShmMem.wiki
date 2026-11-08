@@ -83,6 +83,9 @@ Public Sub Pop() As Variant
 
 End
 ```
+### Storing your own objects
+Objects of your own Gambas classes can be stored too: inherit [ShmStorableClass](https://github.com/justlostintime/ShmMem/wiki/ShmStorableClass), or define _read and _write in the class.
+
 ### Notes on using Tags
 While it is possible to add a TAG to many of the data types used by shared memory, referencing these TAGS can be very slow
 when there is a large number of tagged memory segments. The program does a sequential search through the allocated memory blocks looking for the requested TAG.
