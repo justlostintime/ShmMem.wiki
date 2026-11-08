@@ -11,7 +11,7 @@ _new(VarStorage As Variant, Optional VirtAddressOrTag As Variant = CPointer(0),
 * * Virtual address  - if = 0 then a new list is created, else an new reference instance of the list at virtual address is created.
 * * Tag              - if found creates a new reference instance.
 * UsePriority       - The queue will use a priority when adding or removing elements to the queue
-* * When specifies then the priority must be specified when the element is added to the queue
+* * When specifies then the priority must be specified when the element is added to the queue. 0 lowest priority
 
 Queues may be referenced or created in one of three ways
 * Creating a new Queue
@@ -37,7 +37,7 @@ Queues may be referenced or created in one of three ways
 The form using the virtual address is mostly used internally.
 
 ## Iteration through the list
-for next and for each  are supported for lists. Iteration occurs from the top of the Queue to the bottom. When priority is used then the top is the lowest priority number and bottom is the highest priority number. The value of the entry is returned for each iteration, and the key is set to the entry index value. Key_ExtendedID is set to the extended id value. Key_Tag is set to the entry tag value. The key_ExtendedID is the value of the priority assigned to the queue element.
+for next and for each  are supported for lists. Iteration occurs from the top of the Queue to the bottom. When priority is used then the bottom is the lowest priority number and top is the highest priority number. The value of the entry is returned for each iteration, and the key is set to the entry index value. Key_ExtendedID is set to the extended id value. Key_Tag is set to the entry tag value. The key_ExtendedID is the value of the priority assigned to the queue element.
 
 Key_Dlist contains a pointer to the current entry data structure.
 ```
@@ -56,7 +56,7 @@ Key_Dlist contains a pointer to the current entry data structure.
 ## See List type for common methods
 ### DeQueue(Optional priority as integer)
 * priority - when specified seek the requested entry with given priority
-Returns the next appropriate value from the queue, based upon priority or position as defined when the queue is created. If a priority is specified then fail if not found.
+Returns the next appropriate value from the queue, based upon priority or position as defined when the queue is created. If a priority is specified then fail if not found. Priority is from Highest to lowest(0)
 
 ### EnQueue((Value As Variant, Optional Priority As Integer = 0, TagValue As String = "")
 * Value       - item to be stored into the queue.
