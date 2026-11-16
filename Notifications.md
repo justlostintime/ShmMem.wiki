@@ -14,6 +14,7 @@ Each notification does as the names suggest. The App/Task receives an event with
 
 # How the notifications are delivered
 * Each process that asks for notifications has its own queue in the shared memory and a notify pipe, /dev/shm/shmmem-notify-&lt;pid&gt;.
+* There is one pipe per process: every segment and namespace of the process waits on it, and each delivers what is on its own queue.
 * A change is put on the queue of every process waiting for it, then a byte is written to that process's pipe.
 * The pipe is watched by the Gambas event loop: the event is raised as soon as the program returns to the event loop (for example in a Wait).
 * A program that is busy and does not return to the event loop gets its waiting events when it next creates, writes or removes a variable.

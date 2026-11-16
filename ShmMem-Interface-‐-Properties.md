@@ -16,6 +16,15 @@
 # Max
 * Returns the max entry during iteration
 
+# Name
+* The name of a named segment, "" for an unnamed one
+
+# NameSpaces
+* The Collection of the namespaces of this object, name -> ShmMem
+
+# NameSpaceList
+* The names of the namespaces of this object, as a String[]
+
 # Objects - Static
 * A table of active shmmem blocks for this PID
 
